@@ -1,10 +1,10 @@
-
-name: Deploy Docs
+name: Deploy Site
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,36 +15,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          # if your docs needs submodules, uncomment the following line
-          # submodules: true
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Ensure .nojekyll exists
+        run: touch site/.nojekyll
 
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install Deps
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
-
-      - name: Build Docs
-        env:
-          NODE_OPTIONS: --max_old_space_size=8192
-        run: |-
-          pnpm run docs:build
-          > src/.vuepress/dist/.nojekyll
-
-      - name: Deploy Docs
+      - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          # Deploy Docs
           branch: gh-pages
-          folder: src/.vuepress/dist
+          folder: site
+          clean: true
