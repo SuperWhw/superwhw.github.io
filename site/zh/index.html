@@ -1,13 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=/?lang=zh" />
-  <link rel="canonical" href="https://superwhw.github.io/?lang=zh" />
-  <title>正在跳转 — Hanwei Wang</title>
-  <script>window.location.replace("/?lang=zh");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanwei Wang — Google 软件工程师</title>
+  <script>
+    const home = new URL('../', location.href);
+    home.search = location.search;
+    home.searchParams.set('lang', 'zh');
+    home.hash = location.hash;
+    location.replace(home);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=../?lang=zh"></noscript>
 </head>
-<body>
-  <p>正在跳转至 <a href="/?lang=zh">中文主页</a>…</p>
-</body>
+<body><a href="../?lang=zh">前往 Hanwei Wang 的个人首页</a></body>
 </html>
