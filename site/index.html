@@ -1,858 +1,404 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hanwei Wang (SuperWhw) — Software Engineer @ Google</title>
-  <meta name="description" content="Personal homepage of Hanwei Wang (SuperWhw), Software Engineer at Google (Geo / Google Maps). Machine learning systems, NLP, large-scale engineering, and selected projects." />
-  <meta name="author" content="Hanwei Wang" />
-  <link rel="canonical" href="https://superwhw.github.io/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://superwhw.github.io/" />
-  <meta property="og:title" content="Hanwei Wang (SuperWhw) — Software Engineer @ Google" />
-  <meta property="og:description" content="Software Engineer at Google (Geo / Google Maps), building machine learning systems to elevate global information quality." />
-  <meta property="og:image" content="https://superwhw.github.io/assets/hero-map-light.jpg" />
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23161D26'/%3E%3Crect x='3.5' y='3.5' width='57' height='57' rx='11' stroke='%234FC3B4' stroke-opacity='0.35' stroke-width='1.25'/%3E%3Cpath d='M14 21v22M26 21v22M14 32h12' stroke='%23F0EDE6' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M33 21l4.2 22 4.8-13.5L46.8 43 51 21' stroke='%234FC3B4' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-
-  <!-- Fonts: Newsreader + Plus Jakarta Sans + JetBrains Mono + Noto SC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Prevent theme flicker before first paint -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hanwei Wang — Software Engineer at Google</title>
+  <meta name="description" content="Hanwei Wang is a software engineer on Google’s Geo team in the San Francisco Bay Area. Experience, education, and contact information.">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1b1a' rx='15'/%3E%3Cpath fill='%23fcfbf8' d='M12 14h9v14h13V14h9v36h-9V36H21v14h-9Z'/%3E%3Ccircle cx='51.5' cy='45.5' r='4.5' fill='%23ffc422'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("hw-theme");
-        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-      } catch (e) {}
-    })();
+    // Choose both preferences before painting. Explicit language links take priority.
+    const root = document.documentElement;
+    const systemDark = matchMedia('(prefers-color-scheme: dark)');
+    const saved = key => { try { return localStorage.getItem(`hw-${key}`); } catch { return null; } };
+    const language = new URLSearchParams(location.search).get('lang') || saved('language') || navigator.language;
+    root.lang = /^zh/i.test(language) ? 'zh-CN' : 'en';
+    root.dataset.theme = saved('theme') || (systemDark.matches ? 'dark' : 'light');
   </script>
-
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="index.css">
+  <script src="home.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
-  <div class="ambient-wash" aria-hidden="true"></div>
+<body id="about">
+  <a id="skip" class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6 6h12v12"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.6 5.5-5.6"/></symbol>
+      <symbol id="spark" viewBox="0 0 30 30"><path fill="currentColor" d="M3.6 16.2C3 14.4 5.3 5.6 6.7 2.4c1.1-2.5 4.9-1.5 4.2 1.3L6.5 16.1c-.6 1.5-2.4 1.3-2.9.1Zm6.3 3.2C10.4 17.2 16.7 10.8 20 8s6.5.5 3.5 3.2L12.2 21c-1.3 1-2.9-.2-2.3-1.6Zm4.4 5.6c1.6-1.3 8.8-3.6 12.2-3.7 3.2-.1 3.1 3.7.4 4.1l-11.6 2.2c-1.5.2-2.2-1.7-1-2.6Z"/></symbol>
+      <symbol id="duke" viewBox="0 0 40 40"><path fill="#003087" fill-rule="evenodd" d="M3 2h22.5L36 10.7v18.5L25.5 38H3l5-5V7Zm14 5v26h6l4-3.5v-19L23 7Z"/></symbol>
+      <symbol id="nju" viewBox="0 0 42 42">
+        <g fill="none" stroke="#792e66" stroke-linejoin="round" stroke-linecap="round">
+          <path stroke-width="1.8" d="m3 35 18 5 18-5V7L21 2 3 7Z"/>
+          <path stroke-width="1.5" d="M21 6v2m-12 8q8-.8 12-8 4 7.2 12 8H9Zm3.8 0v5.5m16.4 0V16M7 23q7-1.5 14-6 7 4.5 14 6Zm4 0v8m20-8v8M9 31h24m-21 2h18m-15-7v3m12-3v3m-8 2v-4a2 2 0 1 1 4 0v4"/>
+        </g>
+      </symbol>
+      <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m8 15-1.5 7 5.5-3 5.5 3-1.5-7m-7-6 2 2 4-4"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" id="nav-brand">
-        <span class="brand-mark" aria-hidden="true">HW</span>
-        <span class="brand-name">Hanwei Wang</span>
+  <header class="site-header" id="header">
+    <div class="header-inner wrap">
+      <a class="monogram" id="home" href="#about" aria-label="Hanwei Wang">
+        <svg viewBox="0 0 60 28" aria-hidden="true">
+          <path d="M0 2h5.7v9.2h9V2h5.7v24h-5.7v-9.6h-9V26H0Zm21.6 0h6.1l4.1 16.2L36.2 2h5l4.4 16.2L49.8 2h5.9l-7.2 24h-5.6L38.6 11 34.3 26h-5.5Z"/>
+          <circle cx="56.2" cy="22.8" r="3.7"/>
+        </svg>
       </a>
-
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
-        <a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a>
-        <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
-        <a class="nav-link" href="#education" data-i18n="nav.education">Education</a>
-        <a class="nav-link" href="#credentials" data-i18n="nav.credentials">Credentials</a>
-        <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a id="nav-about" href="#about" aria-current="location"><span class="en">About</span><span class="zh">个人简介</span></a>
+        <a id="nav-experience" href="#experience"><span class="en">Experience</span><span class="zh">工作经历</span></a>
+        <a id="nav-education" href="#education"><span class="en">Education</span><span class="zh">教育背景</span></a>
+        <a id="nav-contact" href="#contact"><span class="en">Contact</span><span class="zh">联系方式</span></a>
       </nav>
-
-      <div class="nav-controls">
-        <div class="lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn is-active" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" id="lang-zh" data-lang="zh" aria-pressed="false">中文</button>
+      <div class="tools">
+        <div id="language" class="lang-toggle" role="group" aria-label="Language switch">
+          <button id="lang-en" class="lang-btn" type="button" lang="en" aria-pressed="true">EN</button>
+          <button id="lang-zh" class="lang-btn" type="button" lang="zh-CN" aria-pressed="false">中文</button>
         </div>
-
-        <button
-          type="button"
-          class="icon-btn"
-          id="theme-toggle"
-          aria-label="Toggle light and dark theme"
-          data-i18n-aria="nav.themeLabel"
-          aria-pressed="false"
-        >
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
+        <button id="theme" type="button" aria-label="Switch to dark mode">
+          <svg class="icon moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14a9.4 9.4 0 0 1-11-11.1 9.3 9.3 0 1 0 11 11.1Z"/></svg>
+          <svg class="icon sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
         </button>
-
-        <button
-          type="button"
-          class="icon-btn mobile-menu-btn"
-          id="mobile-menu-btn"
-          aria-label="Toggle navigation menu"
-          data-i18n-aria="nav.menuLabel"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+          <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
         </button>
       </div>
     </div>
-    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <nav class="mobile-nav" id="mobile-nav" aria-hidden="true" aria-label="Mobile navigation">
-    <a class="mobile-nav-link" href="#about"><span data-i18n="nav.about">About</span><span class="mobile-nav-index">01</span></a>
-    <a class="mobile-nav-link" href="#experience"><span data-i18n="nav.experience">Experience</span><span class="mobile-nav-index">02</span></a>
-    <a class="mobile-nav-link" href="#projects"><span data-i18n="nav.projects">Projects</span><span class="mobile-nav-index">03</span></a>
-    <a class="mobile-nav-link" href="#education"><span data-i18n="nav.education">Education</span><span class="mobile-nav-index">04</span></a>
-    <a class="mobile-nav-link" href="#credentials"><span data-i18n="nav.credentials">Credentials</span><span class="mobile-nav-index">05</span></a>
-    <a class="mobile-nav-link" href="#contact"><span data-i18n="nav.contact">Contact</span><span class="mobile-nav-index">06</span></a>
-  </nav>
-
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-meta">
-            <span data-i18n="hero.location">Mountain View, CA · Bay Area</span>
-            <span class="hero-meta-sep" aria-hidden="true">/</span>
-            <span data-i18n="hero.coords">37.4220° N, 122.0841° W</span>
-          </div>
-
-          <h1 class="hero-title" id="hero-heading">Hanwei Wang</h1>
-
-          <div class="hero-handle-row">
-            <span class="hero-role" data-i18n="hero.role">Software Engineer @ Google</span>
-          </div>
-
-          <blockquote class="hero-motto" data-i18n="hero.motto">“Stay hungry, stay foolish.”</blockquote>
-
-          <div class="hero-actions">
-            <a href="#experience" class="btn btn-primary" id="hero-cta-experience">
-              <span data-i18n="hero.ctaExperience">Explore Experience</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </a>
-
-            <a href="https://www.linkedin.com/in/hanwei-wang-02a05013a/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="hero-cta-linkedin">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <a href="https://github.com/SuperWhw" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="hero-cta-github">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-              </svg>
-              <span>GitHub</span>
-            </a>
-
-            <button type="button" class="btn btn-ghost" id="hero-cta-email" data-copy-email>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              <span data-i18n="hero.ctaEmail">Copy Email</span>
-            </button>
-          </div>
-
-          <div class="hero-facts" aria-label="Career highlights">
-            <div>
-              <div class="fact-value" data-i18n="hero.fact1Val">4+ yrs</div>
-              <div class="fact-label" data-i18n="hero.fact1Label">Google Maps ML · GEO</div>
-            </div>
-            <div>
-              <div class="fact-value" data-i18n="hero.fact2Val">600M+</div>
-              <div class="fact-label" data-i18n="hero.fact2Label">Bing NLP query scale</div>
-            </div>
-            <div>
-              <div class="fact-value" data-i18n="hero.fact3Val">4.0 / 4.0</div>
-              <div class="fact-label" data-i18n="hero.fact3Label">Duke University · M.S. ECE</div>
-            </div>
-          </div>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="greeting">
+          <span class="en">Hello!</span><span class="zh">你好！</span>
+          <svg class="wave" viewBox="0 0 42 42" fill="none" stroke="#211d16" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g transform="rotate(-26 21 22)">
+              <path fill="#ffc62a" d="M11 25 6.9 18.7c-2.5-3.6-5.3-1.2-3.8 1.9l6.1 12c2.3 4.4 6.9 6.6 12.6 6.6 8.1 0 12.4-5.9 12.4-13.3v-9.4c0-3.9-4.9-3.8-4.9-.1V9.9c0-4-5.3-4-5.3 0V7.3c0-4.3-5.5-4.3-5.5 0v2.2c0-4.1-5.4-4.2-5.4 0v14.3Z"/>
+              <path d="M18.5 9v10M24 9v10m5.3-3v5m-16.2 3c3.3-3.1 8.6-2 9.5.7-5.2 1.3-6.9 4.6-5.2 8.1"/>
+            </g>
+            <path stroke="var(--ink)" stroke-width="1.9" d="M4 10q2.5-5 8-6.4M3 5q1.3-2.1 3-2.8M38 26q1 5-3.2 9.4m5.8-4.1q-.4 2.7-2 4.9"/>
+          </svg>
+        </p>
+        <h1 id="name" lang="en">Hanwei <span class="name-accent">Wang<svg class="underline" aria-hidden="true" viewBox="0 0 222 18" preserveAspectRatio="none"><path d="M2.4 11.4C43 1.3 129-4.6 213 6.4c6.9.9 9 2.3 7.3 3.6-.5.4-8.8.2-14.4-.3C138.3 4.3 65.2 8.3 5.4 16c-4.3.7-6.9-3.6-3-4.6Z"/></svg></span></h1>
+        <p class="position"><span class="en">Software Engineer at <strong>Google</strong></span><span class="zh"><strong>Google</strong> 软件工程师</span></p>
+        <div class="local">
+          <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">San Francisco Bay Area</span><span class="zh">旧金山湾区</span></span>
+          <span class="clock">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.4V12l3.8 2.2"/></svg>
+            <time id="bay-time"></time>
+          </span>
         </div>
-
-        <!-- Gallery-framed Cartographic Topographic Artwork -->
-        <div class="hero-artwork-wrap">
-          <figure class="artwork-frame" id="hero-artwork-frame">
-            <div class="artwork-viewport">
-              <img
-                src="./assets/hero-map-light.jpg"
-                alt="Minimalist topographic contour map of the San Francisco Bay Area in alabaster and pine teal"
-                class="artwork-img artwork-img-light"
-                width="1200"
-                height="900"
-                fetchpriority="high"
-              />
-              <img
-                src="./assets/hero-map-dark.jpg"
-                alt="Minimalist topographic contour map of the San Francisco Bay Area in deep maritime slate and seafoam teal"
-                class="artwork-img artwork-img-dark"
-                width="1200"
-                height="900"
-              />
-              <div class="map-marker" aria-hidden="true">
-                <span class="map-marker-dot"></span>
-                <span data-i18n="hero.mapMarker">Mountain View · GEO</span>
-              </div>
-            </div>
-            <figcaption class="artwork-caption">
-              <span class="artwork-caption-title" data-i18n="hero.mapCaptionTitle">San Francisco Bay Area</span>
-              <span class="artwork-caption-note" data-i18n="hero.mapCaptionNote">Where maps, models, and real-world data converge.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 01: About & Technical Craft -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker" data-i18n="about.kicker">01 · About</div>
-            <h2 class="section-title" id="about-heading" data-i18n="about.title">From physics fundamentals to planet-scale ML.</h2>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-prose reveal">
-            <p data-i18n="about.p1">
-              I'm a software engineer on Google's GEO organization in Mountain View, where I design and ship machine learning systems that keep Google Maps trustworthy, accurate, and useful for millions of people and local businesses.
-            </p>
-            <p data-i18n="about.p2">
-              My path started in Physics at Nanjing University—where I also explored hardware acceleration for next-generation gene sequencing and neural network cryptographic analysis—before earning my M.S. in Electrical and Computer Engineering at Duke University with a 4.0 GPA.
-            </p>
-            <p data-i18n="about.p3">
-              Along the way, I worked across industrial predictive maintenance at Bosch, large-scale multilingual NLP and Bing search ranking at Microsoft STCA, and graduate teaching in C++ algorithms and software engineering at Duke.
-            </p>
-
-            <div class="about-note">
-              <span class="about-note-tag" data-i18n="about.noteTag">Beyond Code</span>
-              <p data-i18n="about.noteText">
-                Certified WSET Level 2 Award in Wines holder—always happy to trade notes on Pinot Noir, terroir, or ML systems over a good glass.
-              </p>
-            </div>
-          </div>
-
-          <div class="skills-stack reveal">
-            <div class="skill-group">
-              <div class="skill-group-header">
-                <h3 class="skill-group-title" data-i18n="about.skill1Title">Machine Learning &amp; NLP</h3>
-                <span class="skill-group-count">08</span>
-              </div>
-              <div class="tag-list">
-                <span class="tag tag-accent">Machine Learning</span>
-                <span class="tag">Information Quality &amp; Abuse ML</span>
-                <span class="tag">XLM-RoBERTa</span>
-                <span class="tag">MiniLM Distillation</span>
-                <span class="tag">Multi-Task Adapters</span>
-                <span class="tag">Retrieve &amp; Rerank</span>
-                <span class="tag">LSTM / CNN / Attention</span>
-                <span class="tag">Multilingual NLU</span>
-              </div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group-header">
-                <h3 class="skill-group-title" data-i18n="about.skill2Title">Scale, Efficiency &amp; Systems</h3>
-                <span class="skill-group-count">07</span>
-              </div>
-              <div class="tag-list">
-                <span class="tag">Distributed Data Parallel (DDP)</span>
-                <span class="tag">Model Compression</span>
-                <span class="tag">ONNX / FPGA Export</span>
-                <span class="tag">FlameGraph Profiling</span>
-                <span class="tag">LMDB</span>
-                <span class="tag">Multiprocessing</span>
-                <span class="tag">Hardware Acceleration (BWT)</span>
-              </div>
-            </div>
-
-            <div class="skill-group">
-              <div class="skill-group-header">
-                <h3 class="skill-group-title" data-i18n="about.skill3Title">Languages &amp; Frameworks</h3>
-                <span class="skill-group-count">07</span>
-              </div>
-              <div class="tag-list">
-                <span class="tag tag-accent">Python</span>
-                <span class="tag tag-accent">C++</span>
-                <span class="tag">PyTorch</span>
-                <span class="tag">Keras</span>
-                <span class="tag">Java</span>
-                <span class="tag">MySQL / SQL</span>
-                <span class="tag">LaTeX</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 02: Experience Timeline -->
-    <section class="section" id="experience" aria-labelledby="experience-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker" data-i18n="experience.kicker">02 · Experience</div>
-            <h2 class="section-title" id="experience-heading" data-i18n="experience.title">Career &amp; Research Trajectory</h2>
-            <p class="section-subtitle" data-i18n="experience.subtitle">
-              Production machine learning systems, search-scale NLP compression, graduate teaching, and hardware-accelerated computing.
-            </p>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter experience">
-            <button type="button" class="filter-btn is-active" id="filter-all" data-filter="all" aria-pressed="true" data-i18n="experience.filterAll">All (5)</button>
-            <button type="button" class="filter-btn" id="filter-industry" data-filter="industry" aria-pressed="false" data-i18n="experience.filterIndustry">Industry (3)</button>
-            <button type="button" class="filter-btn" id="filter-academic" data-filter="academic" aria-pressed="false" data-i18n="experience.filterAcademic">Teaching &amp; Research (2)</button>
-          </div>
-        </div>
-
-        <div class="timeline" id="experience-timeline">
-          <!-- Google -->
-          <article class="exp-card reveal" data-category="industry">
-            <div class="exp-aside">
-              <div class="exp-period" data-i18n="experience.google.period">Jun 2022 – Present</div>
-              <div class="exp-location" data-i18n="experience.google.location">Mountain View, CA, USA</div>
-              <span class="exp-org-meta" data-i18n="experience.google.org">GEO · Google Maps</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 class="exp-company" data-i18n="experience.google.company">Google</h3>
-                <span class="exp-role" data-i18n="experience.google.role">Software Engineer</span>
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="experience.google.b1">
-                  Architect and evolve production machine learning systems to continuously elevate information quality across Google Maps.
-                </li>
-                <li data-i18n="experience.google.b2">
-                  Design new modeling features and train classifiers that reduce abusive content rates while streamlining onboarding for legitimate merchants.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">Google Maps</span>
-                <span class="exp-tag">GEO</span>
-                <span class="exp-tag">Machine Learning Systems</span>
-                <span class="exp-tag">Trust &amp; Abuse Prevention</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Duke University TA -->
-          <article class="exp-card reveal" data-category="academic">
-            <div class="exp-aside">
-              <div class="exp-period" data-i18n="experience.duke.period">Aug 2021 – Apr 2022</div>
-              <div class="exp-location" data-i18n="experience.duke.location">Durham, NC, USA</div>
-              <span class="exp-org-meta" data-i18n="experience.duke.org">Pratt School of Engineering</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 class="exp-company" data-i18n="experience.duke.company">Duke University</h3>
-                <span class="exp-role" data-i18n="experience.duke.role">Graduate Teaching Assistant</span>
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="experience.duke.b1">
-                  Teaching Assistant for ECE 551: Programming, Data Structures, and Algorithms in C++ — mentoring graduate students on systems programming, memory safety, and algorithmic design.
-                </li>
-                <li data-i18n="experience.duke.b2">
-                  Teaching Assistant for FinTech 512: Software Engineering — guiding software architecture, testing practices, and team project execution.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">C++</span>
-                <span class="exp-tag">Data Structures &amp; Algorithms</span>
-                <span class="exp-tag">Software Engineering</span>
-                <span class="exp-tag">Teaching</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Microsoft -->
-          <article class="exp-card reveal" data-category="industry">
-            <div class="exp-aside">
-              <div class="exp-period" data-i18n="experience.msft.period">Aug 2020 – Jul 2021</div>
-              <div class="exp-location" data-i18n="experience.msft.location">Beijing, China</div>
-              <span class="exp-org-meta" data-i18n="experience.msft.org">Bing NLP · STCA</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 class="exp-company" data-i18n="experience.msft.company">Microsoft</h3>
-                <span class="exp-role" data-i18n="experience.msft.role">Software Engineer Intern</span>
-              </div>
-              <p class="exp-summary" data-i18n="experience.msft.summary">
-                Worked across two core initiatives: ORCA (Universal Natural Language Understanding Platform) and Bing Query-Query Pair Models.
-              </p>
-
-              <div class="impact-strip" aria-label="Key metrics">
-                <span class="impact-chip"><strong>500</strong> <span data-i18n="experience.msft.chip1">V100 GPUs saved</span></span>
-                <span class="impact-chip"><strong>10 ms</strong> <span data-i18n="experience.msft.chip2">QnA latency (24L→6L)</span></span>
-                <span class="impact-chip"><strong>90%</strong> <span data-i18n="experience.msft.chip3">FPGA runtime cut</span></span>
-                <span class="impact-chip"><strong>2.5×</strong> <span data-i18n="experience.msft.chip4">DDP training speedup</span></span>
-              </div>
-
-              <ul class="exp-bullets">
-                <li data-i18n="experience.msft.b1">
-                  Trained XLM-RoBERTa models in Python for multilingual domain classification, intent classification, and slot tagging across ORCA.
-                </li>
-                <li data-i18n="experience.msft.b2">
-                  Partnered across teams to build an Adapter architecture enabling decoupled multi-task offline training and parallel online inference—improving agility and saving ~500 V100 GPUs.
-                </li>
-                <li data-i18n="experience.msft.b3">
-                  Distilled a 24-layer TULR pretrained model into 6 layers with MiniLM for QnA topic modeling, reaching 85% F1 and cutting inference latency to 10 ms via model compression.
-                </li>
-                <li data-i18n="experience.msft.b4">
-                  Implemented a combined linear-pooling layer and ONNX export path for FPGA fine-tuning, achieving a 90% runtime reduction profiled with FlameGraph; audited online vs. offline parity over 20M+ production queries.
-                </li>
-                <li data-i18n="experience.msft.b5">
-                  Built an end-to-end Python retrieve-and-rerank MiniLM ensemble pipeline for Bing search, scaling across 600M+ queries via multiprocessing, LMDB, and Distributed Data Parallel for a 2.5× speedup and stronger recall.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">XLM-RoBERTa</span>
-                <span class="exp-tag">MiniLM</span>
-                <span class="exp-tag">Adapters</span>
-                <span class="exp-tag">ONNX / FPGA</span>
-                <span class="exp-tag">LMDB &amp; DDP</span>
-                <span class="exp-tag">FlameGraph</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Bosch -->
-          <article class="exp-card reveal" data-category="industry">
-            <div class="exp-aside">
-              <div class="exp-period" data-i18n="experience.bosch.period">May 2020 – Aug 2020</div>
-              <div class="exp-location" data-i18n="experience.bosch.location">Shanghai, China</div>
-              <span class="exp-org-meta" data-i18n="experience.bosch.org">Industrial Big Data</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 class="exp-company" data-i18n="experience.bosch.company">Bosch</h3>
-                <span class="exp-role" data-i18n="experience.bosch.role">Machine Learning Engineer Intern</span>
-              </div>
-              <ul class="exp-bullets">
-                <li data-i18n="experience.bosch.b1">
-                  Built predictive maintenance analytics to forecast factory cutter chipping from machine current and pressure time-series curves, reducing production-line downtime and operational cost.
-                </li>
-                <li data-i18n="experience.bosch.b2">
-                  Designed and trained a lightweight sequential model combining LSTM, CNN, and Attention in Keras/Python, achieving 82% prediction accuracy.
-                </li>
-              </ul>
-              <div class="exp-tags">
-                <span class="exp-tag">Time-Series ML</span>
-                <span class="exp-tag">LSTM + CNN + Attention</span>
-                <span class="exp-tag">Keras</span>
-                <span class="exp-tag">Predictive Maintenance</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Nanjing University RA -->
-          <article class="exp-card reveal" data-category="academic">
-            <div class="exp-aside">
-              <div class="exp-period" data-i18n="experience.nju.period">Nov 2017 – Jul 2019</div>
-              <div class="exp-location" data-i18n="experience.nju.location">Nanjing, China</div>
-              <span class="exp-org-meta" data-i18n="experience.nju.org">College of Eng. &amp; Applied Sci.</span>
-            </div>
-            <div class="exp-body">
-              <div class="exp-header">
-                <h3 class="exp-company" data-i18n="experience.nju.company">Nanjing University</h3>
-                <span class="exp-role" data-i18n="experience.nju.role">Research Assistant</span>
-              </div>
-
-              <div class="exp-subproject">
-                <div class="exp-subproject-head">
-                  <span class="exp-subproject-title" data-i18n="experience.nju.p1Title">Neural Networks in Cryptographic Rule Analysis</span>
-                  <span class="exp-subproject-date" data-i18n="experience.nju.p1Date">Dec 2018 – Jul 2019</span>
-                </div>
-                <p class="exp-summary" data-i18n="experience.nju.p1Desc">
-                  Implemented and benchmarked RNN, LSTM, GRU, and bidirectional LSTM architectures in PyTorch for sequential password modeling and comparative rule analysis.
-                </p>
-              </div>
-
-              <div class="exp-subproject">
-                <div class="exp-subproject-head">
-                  <span class="exp-subproject-title" data-i18n="experience.nju.p2Title">Big Data Disposal Chip for Next-Generation Gene Sequencing</span>
-                  <span class="exp-subproject-date" data-i18n="experience.nju.p2Date">Nov 2017 – Sep 2018</span>
-                </div>
-                <p class="exp-summary" data-i18n="experience.nju.p2Desc">
-                  Investigated hardware acceleration architectures for high-throughput genomic preprocessing; co-authored (second author) a paper accepted at the 2018 IEEE ICTA conference.
-                </p>
-              </div>
-
-              <div class="exp-tags">
-                <span class="exp-tag">PyTorch</span>
-                <span class="exp-tag">RNN / LSTM / GRU / BiLSTM</span>
-                <span class="exp-tag">Hardware Architecture</span>
-                <span class="exp-tag">IEEE ICTA 2018</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 03: Selected Projects -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker" data-i18n="projects.kicker">03 · Selected Projects</div>
-            <h2 class="section-title" id="projects-heading" data-i18n="projects.title">Built &amp; Shared on GitHub</h2>
-            <p class="section-subtitle" data-i18n="projects.subtitle">
-              Interactive web tools, course systems projects, and open-source study resources.
-            </p>
-          </div>
-          <a href="https://github.com/SuperWhw?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">
-            <span data-i18n="projects.viewAll">View all repositories on GitHub</span>
-            <span aria-hidden="true">↗</span>
+        <div class="actions">
+          <a class="action primary" id="get-in-touch" href="#contact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6.2a2.2 2.2 0 0 0 2.8 0L21 6"/></svg>
+            <span class="en">Get in touch</span><span class="zh">发邮件</span>
+          </a>
+          <a class="action" id="linkedin" href="https://www.linkedin.com/in/hanwei-wang-02a05013a/" target="_blank" rel="noopener noreferrer">
+            <svg class="linkedin-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18c1.1 0 2 .9 2 2v18c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2Zm2.1 8.3h3.1v10H5.1Zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6Zm3.65 5h3v1.35h.04c.42-.79 1.44-1.62 2.97-1.62 3.17 0 3.76 2.08 3.76 4.8v5.47H17v-4.85c0-1.16-.02-2.64-1.62-2.64-1.62 0-1.87 1.25-1.87 2.55v4.94H10.3Z"/></svg>
+            LinkedIn<svg class="icon external" aria-hidden="true"><use href="#out"/></svg>
           </a>
         </div>
-
-        <!-- Featured Live Project: CA DMV Prep -->
-        <article class="projects-featured reveal">
-          <div>
-            <div class="featured-kicker" data-i18n="projects.featuredKicker">Featured Live Web App</div>
-            <h3 class="project-title-lg" data-i18n="projects.dmvTitle">CA DMV Prep — California Knowledge Test</h3>
-            <p class="project-desc" data-i18n="projects.dmvDesc">
-              A fast, distraction-free study app for the California driver's license exam featuring instant switching between English, Bilingual, and Chinese modes, smart mistake tracking, keyboard shortcuts, and full exam simulation.
-            </p>
-            <div class="project-links">
-              <a href="https://superwhw.github.io/ca-dmv-prep/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="proj-dmv-live">
-                <span data-i18n="projects.dmvLive">Launch Live App</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://github.com/SuperWhw/ca-dmv-prep" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">
-                <span data-i18n="projects.sourceCode">Source Code</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="featured-stats" aria-label="CA DMV Prep highlights">
-            <div class="featured-stat">
-              <div class="featured-stat-val">729</div>
-              <div class="featured-stat-label" data-i18n="projects.dmvStat1Label">Unique Questions</div>
-            </div>
-            <div class="featured-stat">
-              <div class="featured-stat-val">93</div>
-              <div class="featured-stat-label" data-i18n="projects.dmvStat2Label">Road Sign Images</div>
-            </div>
-            <div class="featured-stat">
-              <div class="featured-stat-val">36 Qs</div>
-              <div class="featured-stat-label" data-i18n="projects.dmvStat3Label">Mock Exam Format</div>
-            </div>
-            <div class="featured-stat">
-              <div class="featured-stat-val">3 Modes</div>
-              <div class="featured-stat-label" data-i18n="projects.dmvStat4Label">EN · Bilingual · 中文</div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3x2 Clean Repository Grid -->
-        <div class="projects-grid">
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">Study Resource</span>
-                <span class="project-stars" aria-label="22 GitHub stars">★ 22</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p1Title">AI For Everyone — Study &amp; Quiz Notes</h3>
-              <p class="project-desc" data-i18n="projects.p1Desc">
-                Structured study notes and quiz review companion for DeepLearning.AI's AI For Everyone course, bookmarked by learners worldwide.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/AI-For-Everyone--QUIZ-Ans" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">Jupyter Notebook</span>
-                <span class="project-stars" aria-label="4 GitHub stars">★ 4</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p2Title">ECE 581 Applied Projects</h3>
-              <p class="project-desc" data-i18n="projects.p2Desc">
-                Jupyter Notebook experiments and analytical implementations built during graduate engineering coursework at Duke University.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/ECE581-Project" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">Java</span>
-                <span class="project-stars" aria-label="3 GitHub stars">★ 3</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p3Title">Risk — Networked Strategy Game</h3>
-              <p class="project-desc" data-i18n="projects.p3Desc">
-                Multiplayer Risk board game designed with clean object-oriented architecture and UML modeling for Duke ECE 651 Software Engineering.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/Risk-Game" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">TeX / Beamer</span>
-                <span class="project-stars" aria-label="3 GitHub stars">★ 3</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p4Title">NJU Beamer Slide Template</h3>
-              <p class="project-desc" data-i18n="projects.p4Desc">
-                Clean, academic LaTeX Beamer presentation template tailored for Nanjing University talks, defenses, and research seminars.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/NJU-Beamer-Sample" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">Python</span>
-                <span class="project-stars" aria-label="2 GitHub stars">★ 2</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p5Title">LeetCode Crawler</h3>
-              <p class="project-desc" data-i18n="projects.p5Desc">
-                Python automation utility for indexing, organizing, and reviewing algorithm problems and study progress locally.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/Leetcode-Crawler" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card-top">
-                <span class="project-lang">C++</span>
-                <span class="project-stars" aria-label="1 GitHub star">★ 1</span>
-              </div>
-              <h3 class="project-title" data-i18n="projects.p6Title">POSIX Unix Shell in C++</h3>
-              <p class="project-desc" data-i18n="projects.p6Desc">
-                Custom command-line shell supporting process spawning, pipelines, environment variables, and I/O redirection built from scratch for Duke ECE 551.
-              </p>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/SuperWhw/ECE-551-miniproject-Shell" target="_blank" rel="noopener noreferrer" class="text-link">
-                <span data-i18n="projects.viewRepo">View on GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
       </div>
+      <figure class="bay">
+        <img class="sky" src="assets/bay-gold.webp" width="1180" height="616" alt="">
+        <img class="ink" src="assets/bay-ink.webp" width="1180" height="616" alt="" fetchpriority="high">
+        <svg class="stars" viewBox="0 0 1180 616" fill="currentColor" aria-hidden="true">
+          <path d="m720 50 3 11 9 3-9 3-3 11-3-11-9-3 9-3Zm212-26 2 7 7 3-7 2-2 8-3-8-7-2 7-3Zm-4 81 4 13 11 4-11 4-4 14-4-14-11-4 11-4ZM199 10l2 10 9 3-9 3-2 10-3-10-9-3 9-3Zm430 35 2 7 7 2-7 3-2 7-2-7-7-3 7-2Zm206 106 2 8 6 2-6 2-2 8-2-8-6-2 6-2Z"/>
+          <circle cx="292" cy="53" r="3"/><circle cx="1125" cy="132" r="3"/><circle cx="1051" cy="62" r="2"/><circle cx="591" cy="111" r="2"/><circle cx="813" cy="79" r="3"/><circle cx="110" cy="37" r="2.5"/>
+        </svg>
+        <div class="sail" aria-hidden="true">
+          <img src="assets/sail-gold.webp" width="100" height="132" alt="">
+          <img class="ink" src="assets/sail-ink.webp" width="100" height="132" alt="">
+        </div>
+        <button id="sky-theme" type="button" aria-label="Switch to dark mode"></button>
+      </figure>
     </section>
 
-    <!-- Section 04: Education & Publication -->
-    <section class="section" id="education" aria-labelledby="education-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker" data-i18n="education.kicker">04 · Education &amp; Publication</div>
-            <h2 class="section-title" id="education-heading" data-i18n="education.title">Academic Foundation</h2>
-          </div>
-        </div>
-
-        <div class="edu-pub-grid">
-          <div class="edu-list reveal">
-            <article class="edu-item">
-              <div>
-                <h3 class="edu-school" data-i18n="education.dukeSchool">Duke University</h3>
-                <p class="edu-degree" data-i18n="education.dukeDegree">M.S. in Electrical and Computer Engineering</p>
-              </div>
-              <div class="edu-meta">
-                <div class="edu-years">2019 – 2022</div>
-                <span class="edu-gpa">GPA 4.0 / 4.0</span>
-              </div>
-            </article>
-
-            <article class="edu-item">
-              <div>
-                <h3 class="edu-school" data-i18n="education.njuSchool">Nanjing University</h3>
-                <p class="edu-degree" data-i18n="education.njuDegree">B.S. in Physics</p>
-              </div>
-              <div class="edu-meta">
-                <div class="edu-years">2015 – 2019</div>
-                <span class="edu-gpa">GPA 3.5 / 4.0</span>
-              </div>
-            </article>
-
-            <article class="edu-item">
-              <div>
-                <h3 class="edu-school" data-i18n="education.ucbSchool">University of California, Berkeley</h3>
-                <p class="edu-degree" data-i18n="education.ucbDegree">Summer Session</p>
-              </div>
-              <div class="edu-meta">
-                <div class="edu-years" data-i18n="education.ucbYears">Jul – Aug 2017</div>
-              </div>
-            </article>
-          </div>
-
-          <article class="pub-card reveal">
-            <div class="pub-venue" data-i18n="education.pubVenue">IEEE ICTA 2018 · Conference Publication</div>
-            <h3 class="pub-title" data-i18n="education.pubTitle">A Novel Hardware Architecture to Accelerate Burrows–Wheeler Transform</h3>
-            <p class="pub-authors" data-i18n="education.pubAuthors">
-              Second Author · 2018 IEEE International Conference on Integrated Circuits: Technologies and Applications (ICTA)
-            </p>
-            <p class="pub-desc" data-i18n="education.pubDesc">
-              Presented a specialized hardware architecture accelerating the Burrows–Wheeler Transform core kernel for next-generation gene sequencing big data pipelines, developed during undergraduate research at Nanjing University.
-            </p>
-          </article>
-        </div>
+    <section id="experience" class="resume" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title"><span class="en">Experience</span><span class="zh">工作经历</span><svg class="rays" aria-hidden="true"><use href="#spark"/></svg></h2>
+        <button class="text-btn disclosure-toggle" type="button" id="expand" aria-controls="jobs" aria-expanded="false">
+          <span class="expand-label"><span class="en">Expand all</span><span class="zh">全部展开</span></span>
+          <span class="collapse-label"><span class="en">Collapse all</span><span class="zh">全部收起</span></span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></svg>
+        </button>
       </div>
-    </section>
-
-    <!-- Section 05: Honors, Certifications & Languages -->
-    <section class="section" id="credentials" aria-labelledby="credentials-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <div class="section-kicker" data-i18n="credentials.kicker">05 · Honors, Certifications &amp; Languages</div>
-            <h2 class="section-title" id="credentials-heading" data-i18n="credentials.title">Recognition &amp; Craft</h2>
-          </div>
-        </div>
-
-        <div class="credentials-grid reveal">
-          <div class="credential-col">
-            <h3 class="credential-heading" data-i18n="credentials.honorsHeading">Honors &amp; Awards</h3>
-            <ul class="credential-list">
+      <div id="jobs">
+        <details class="row">
+          <summary class="row-top" id="google">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 48 48">
+              <path fill="#4285f4" d="M45.6 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h12.1a10.34 10.34 0 0 1-4.49 6.79v5.53h7.27c4.26-3.92 6.72-9.7 6.72-16.33Z"/>
+              <path fill="#34a853" d="M24 46c6.07 0 11.16-2.01 14.88-5.17l-7.27-5.53c-2.02 1.35-4.61 2.15-7.61 2.15-5.85 0-10.8-3.94-12.57-9.24H3.91v5.71A22.06 22.06 0 0 0 24 46Z"/>
+              <path fill="#fbbc05" d="M11.43 28.21a13.37 13.37 0 0 1 0-8.42v-5.71H3.91a22.08 22.08 0 0 0 0 19.84Z"/>
+              <path fill="#ea4335" d="M24 10.55c3.31 0 6.28 1.14 8.62 3.37l6.47-6.47C35.16 3.96 30.07 2 24 2a22.06 22.06 0 0 0-20.09 12.08l7.52 5.71c1.77-5.3 6.72-9.24 12.57-9.24Z"/>
+            </svg></span>
+            <span class="organization"><b>Google</b><span class="role"><span class="en">Software Engineer</span><span class="zh">软件工程师</span></span></span>
+            <span class="period"><span class="en">Jun 2022 – Present</span><span class="zh">2022 年 6 月 – 至今</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <p class="detail-meta">
+              <strong>GEO · Google Maps</strong>
+              <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">Mountain View, CA, USA</span><span class="zh">美国加利福尼亚州山景城</span></span>
+            </p>
+            <ul class="highlights">
               <li>
-                <span class="cred-name" data-i18n="credentials.h1Name">First Prize, People's Scholarship</span>
-                <span class="cred-detail" data-i18n="credentials.h1Detail">Nanjing University Academic Excellence</span>
+                <span class="en">Design and maintain production machine learning systems that improve the accuracy of business information on <strong>Google Maps</strong>.</span>
+                <span class="zh">设计并维护生产环境中的机器学习系统，提高 <strong>Google Maps</strong> 商家信息的准确性。</span>
               </li>
               <li>
-                <span class="cred-name" data-i18n="credentials.h2Name">National Undergraduate Training Programs for Innovation and Entrepreneurship</span>
-                <span class="cred-detail" data-i18n="credentials.h2Detail">National-level Undergraduate Research Grant</span>
+                <span class="en">Develop new model features and train classifiers to detect abuse while making it easier for legitimate merchants to get listed.</span>
+                <span class="zh">开发模型特征并训练分类器，识别虚假和违规内容，同时提高合规商家的入驻通过率。</span>
               </li>
             </ul>
           </div>
-
-          <div class="credential-col">
-            <h3 class="credential-heading" data-i18n="credentials.certsHeading">Certifications</h3>
-            <ul class="credential-list">
-              <li class="cred-highlight">
-                <span class="cred-name" data-i18n="credentials.c1Name">WSET Level 2 Award in Wines</span>
-                <span class="cred-detail" data-i18n="credentials.c1Detail">Wine &amp; Spirit Education Trust · Personal Passion</span>
+        </details>
+        <details class="row">
+          <summary class="row-top" id="duke-teaching">
+            <span class="badge" aria-hidden="true"><svg><use href="#duke"/></svg></span>
+            <span class="organization"><b><span class="en">Duke University</span><span class="zh">杜克大学</span></b><span class="role"><span class="en">Graduate Teaching Assistant</span><span class="zh">研究生助教</span></span></span>
+            <span class="period"><span class="en">Aug 2021 – Apr 2022</span><span class="zh">2021 年 8 月 – 2022 年 4 月</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <p class="detail-meta">
+              <strong><span class="en">Pratt School of Engineering</span><span class="zh">普拉特工程学院</span></strong>
+              <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">Durham, NC, USA</span><span class="zh">美国北卡罗来纳州达勒姆</span></span>
+            </p>
+            <ul class="highlights">
+              <li>
+                <span class="en"><strong>ECE 551 · Programming, Data Structures, and Algorithms in C++</strong><br>Mentored graduate students in systems programming, memory safety, data structures and algorithm design.</span>
+                <span class="zh"><strong>ECE 551 · C++ 编程、数据结构与算法</strong><br>辅导研究生学习系统编程、内存管理与安全、数据结构和算法设计。</span>
               </li>
               <li>
-                <span class="cred-name" data-i18n="credentials.c2Name">Machine Learning</span>
-                <span class="cred-detail" data-i18n="credentials.c2Detail">Foundational ML Algorithms &amp; Theory</span>
-              </li>
-              <li>
-                <span class="cred-name" data-i18n="credentials.c3Name">AI For Everyone</span>
-                <span class="cred-detail" data-i18n="credentials.c3Detail">DeepLearning.AI</span>
-              </li>
-              <li>
-                <span class="cred-name" data-i18n="credentials.c4Name">Managing Big Data with MySQL</span>
-                <span class="cred-detail" data-i18n="credentials.c4Detail">Relational Analytics &amp; Query Optimization</span>
-              </li>
-              <li>
-                <span class="cred-name" data-i18n="credentials.c5Name">Introduction to HTML5</span>
-                <span class="cred-detail" data-i18n="credentials.c5Detail">Web Standards &amp; Semantic Markup</span>
+                <span class="en"><strong>FinTech 512 · Software Engineering</strong><br>Guided student teams through software architecture decisions, testing and project delivery.</span>
+                <span class="zh"><strong>FinTech 512 · 软件工程</strong><br>指导学生团队设计软件架构、制定测试规范，并完成课程项目交付。</span>
               </li>
             </ul>
           </div>
-
-          <div class="credential-col">
-            <h3 class="credential-heading" data-i18n="credentials.langsHeading">Languages</h3>
-            <ul class="credential-list">
+        </details>
+        <details class="row">
+          <summary class="row-top" id="microsoft">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 34 34"><path fill="#f35325" d="M1 1h15v15H1Z"/><path fill="#81bc06" d="M18 1h15v15H18Z"/><path fill="#05a6f0" d="M1 18h15v15H1Z"/><path fill="#ffba08" d="M18 18h15v15H18Z"/></svg></span>
+            <span class="organization"><b><span class="en">Microsoft</span><span class="zh">微软</span></b><span class="role"><span class="en">Software Engineer Intern</span><span class="zh">软件工程实习生</span></span></span>
+            <span class="period"><span class="en">Aug 2020 – Jul 2021</span><span class="zh">2020 年 8 月 – 2021 年 7 月</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <p class="detail-meta">
+              <strong><span class="en">Bing NLP · STCA</span><span class="zh">必应自然语言处理团队 · 微软亚洲互联网工程院（STCA）</span></strong>
+              <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">Beijing, China</span><span class="zh">中国北京</span></span>
+            </p>
+            <ul class="highlights">
               <li>
-                <span class="cred-name" data-i18n="credentials.l1Name">Chinese (Mandarin)</span>
-                <span class="cred-detail" data-i18n="credentials.l1Detail">Native or Bilingual Proficiency</span>
+                <span class="en">Trained XLM-RoBERTa models in Python for multilingual domain classification, intent recognition and slot tagging on <strong>ORCA</strong>, a general-purpose language understanding platform.</span>
+                <span class="zh">在 <strong>ORCA</strong> 通用自然语言理解平台上，使用 Python 训练 XLM-RoBERTa 模型，支持多语言领域分类、意图识别和槽位标注。</span>
               </li>
               <li>
-                <span class="cred-name" data-i18n="credentials.l2Name">English</span>
-                <span class="cred-detail" data-i18n="credentials.l2Detail">Professional Working Proficiency</span>
+                <span class="en">Co-developed an Adapter architecture that let teams train tasks independently offline and run inference in parallel online, saving the equivalent of <strong>about 500 V100 GPUs</strong>.</span>
+                <span class="zh">跨团队设计 Adapter 架构，使各任务可以离线独立训练、在线并行推理，节省约 <strong>500 张 V100 GPU</strong> 的算力。</span>
+              </li>
+              <li>
+                <span class="en">Used MiniLM to distill a 24-layer TULR model into 6 layers for Q&amp;A topic classification. Achieved an <strong>F1 score of 85%</strong> and reduced inference latency to <strong>10 ms</strong>.</span>
+                <span class="zh">使用 MiniLM 将 24 层 TULR 模型蒸馏至 6 层，用于问答主题分类。<strong>F1 达到 85%</strong>，推理延迟降至 <strong>10 毫秒</strong>。</span>
+              </li>
+              <li>
+                <span class="en">Fused linear projection and pooling, added ONNX export for FPGA fine-tuning and profiled performance with FlameGraph. Reduced runtime by <strong>90%</strong> and checked online and offline results against more than 20 million queries.</span>
+                <span class="zh">融合线性层与池化层，实现面向 FPGA 微调的 ONNX 导出流程。借助 FlameGraph 分析性能，将运行耗时缩短 <strong>90%</strong>，并用超过 2,000 万条查询验证线上与离线推理的一致性。</span>
+              </li>
+              <li>
+                <span class="en">Built a Python retrieval and reranking pipeline for <strong>Bing query pairs</strong> using a MiniLM ensemble. Multiprocessing, LMDB and distributed data parallelism (DDP) enabled training on <strong>600 million+ queries</strong> at <strong>2.5×</strong> the previous speed, with improved recall.</span>
+                <span class="zh">为<strong>必应查询对模型</strong>构建基于 MiniLM 集成的检索与重排流程。结合多进程、LMDB 和分布式数据并行（DDP），处理超过 <strong>6 亿条查询</strong>，将训练速度提升至原来的 <strong>2.5 倍</strong>，并提高正样本召回率。</span>
               </li>
             </ul>
           </div>
-        </div>
+        </details>
+        <details class="row">
+          <summary class="row-top" id="bosch">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#535659" stroke-width="2.25"><circle cx="20" cy="20" r="18"/><path d="M12 9a13.6 13.6 0 0 0 0 22ZM28 9a13.6 13.6 0 0 1 0 22Zm-16 7h16m-16 8h16"/></svg></span>
+            <span class="organization"><b><span class="en">Bosch</span><span class="zh">博世</span></b><span class="role"><span class="en">Machine Learning Engineer Intern</span><span class="zh">机器学习工程实习生</span></span></span>
+            <span class="period"><span class="en">May 2020 – Aug 2020</span><span class="zh">2020 年 5 月 – 2020 年 8 月</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <p class="detail-meta">
+              <strong><span class="en">Industrial Big Data</span><span class="zh">工业大数据分析</span></strong>
+              <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">Shanghai, China</span><span class="zh">中国上海</span></span>
+            </p>
+            <ul class="highlights">
+              <li>
+                <span class="en">Predicted cutting tool chipping from machine current and pressure time series, reducing production downtime and maintenance costs.</span>
+                <span class="zh">分析产线设备的电流和压力时序数据，提前预测刀具崩刃风险，减少产线停机时间和维护成本。</span>
+              </li>
+              <li>
+                <span class="en">Built a lightweight time-series model in Python and Keras combining LSTM, CNN and attention. Reached <strong>82% prediction accuracy</strong>.</span>
+                <span class="zh">使用 Python 和 Keras 构建轻量级时序模型，结合 LSTM、CNN 和注意力机制，预测准确率达到 <strong>82%</strong>。</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details class="row">
+          <summary class="row-top" id="nju-research">
+            <span class="badge" aria-hidden="true"><svg class="wide"><use href="#nju"/></svg></span>
+            <span class="organization"><b><span class="en">Nanjing University</span><span class="zh">南京大学</span></b><span class="role"><span class="en">Research Assistant</span><span class="zh">科研助理</span></span></span>
+            <span class="period"><span class="en">Nov 2017 – Jul 2019</span><span class="zh">2017 年 11 月 – 2019 年 7 月</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <p class="detail-meta">
+              <strong><span class="en">College of Engineering and Applied Sciences</span><span class="zh">现代工程与应用科学学院</span></strong>
+              <span class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="en">Nanjing, China</span><span class="zh">中国南京</span></span>
+            </p>
+            <ul class="highlights">
+              <li>
+                <span class="en"><strong>Neural network evaluation</strong> <span class="project-date">Dec 2018 – Jul 2019</span><br>Compared recurrent neural network architectures in PyTorch for sequence modeling, including RNN, LSTM, GRU and bidirectional LSTM.</span>
+                <span class="zh"><strong>神经网络模型评估</strong> <span class="project-date">2018 年 12 月 – 2019 年 7 月</span><br>使用 PyTorch 对比 RNN、LSTM、GRU 与双向 LSTM 在序列建模任务中的表现。</span>
+              </li>
+              <li>
+                <span class="en"><strong>Hardware acceleration for sequencing data</strong> <span class="project-date">Nov 2017 – Sep 2018</span><br>Studied chip architectures for high-throughput data preprocessing. Co-authored a paper on accelerating the Burrows–Wheeler transform, accepted at IEEE ICTA 2018.</span>
+                <span class="zh"><strong>二代基因测序数据处理芯片</strong> <span class="project-date">2017 年 11 月 – 2018 年 9 月</span><br>参与高通量数据预处理芯片架构研究。以第二作者身份撰写的 Burrows–Wheeler 变换硬件加速论文获 IEEE ICTA 2018 录用。</span>
+              </li>
+            </ul>
+          </div>
+        </details>
       </div>
+      <dl class="skills">
+        <div>
+          <dt><span class="en">Top skills</span><span class="zh">主要技能</span></dt>
+          <dd>Python · C++ · <span class="en">Machine Learning</span><span class="zh">机器学习</span></dd>
+        </div>
+        <div>
+          <dt><span class="en">Languages</span><span class="zh">语言</span></dt>
+          <dd><span class="en">Chinese (native) · English (professional)</span><span class="zh">中文（母语）· 英语（工作语言）</span></dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- Section 06: Contact -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <div class="section-kicker" data-i18n="contact.kicker">06 · Contact</div>
-            <h2 class="contact-title" id="contact-heading" data-i18n="contact.title">Let's connect.</h2>
-            <p class="contact-lead" data-i18n="contact.lead">
-              Open to thoughtful conversations on machine learning systems, NLP, Maps &amp; Geo infrastructure, engineering craft—or comparing favorite wine regions.
-            </p>
+    <section id="education" class="resume" aria-labelledby="education-title">
+      <div class="section-head">
+        <h2 id="education-title"><span class="en">Education</span><span class="zh">教育背景</span><svg class="rays" aria-hidden="true"><use href="#spark"/></svg></h2>
+        <div class="education-controls">
+          <div class="tabs" role="tablist" aria-labelledby="education-title">
+            <button type="button" role="tab" id="schools-tab" aria-controls="degrees" aria-selected="true"><span class="en">Schools</span><span class="zh">院校</span></button>
+            <button type="button" role="tab" id="certifications-tab" aria-controls="certifications" aria-selected="false" tabindex="-1"><span class="en">Certifications</span><span class="zh">证书</span></button>
           </div>
-
-          <div class="contact-links">
-            <div class="contact-row">
-              <a href="mailto:wanghanwei7@163.com" class="contact-row-main">
-                <span class="contact-row-label" data-i18n="contact.emailLabel">Email</span>
-                <span class="contact-row-val">wanghanwei7@163.com</span>
-              </a>
-              <button type="button" class="copy-pill" id="contact-copy-email" data-copy-email data-i18n="contact.copyBtn">Copy</button>
-            </div>
-
-            <a href="https://www.linkedin.com/in/hanwei-wang-02a05013a/" target="_blank" rel="noopener noreferrer" class="contact-row" id="contact-linkedin">
-              <span class="contact-row-main">
-                <span class="contact-row-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
-                <span class="contact-row-val">linkedin.com/in/hanwei-wang-02a05013a</span>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-
-            <a href="https://github.com/SuperWhw" target="_blank" rel="noopener noreferrer" class="contact-row" id="contact-github">
-              <span class="contact-row-main">
-                <span class="contact-row-label" data-i18n="contact.githubLabel">GitHub</span>
-                <span class="contact-row-val">github.com/SuperWhw</span>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <button class="text-btn disclosure-toggle" type="button" id="expand-schools" aria-controls="degrees" aria-expanded="false">
+            <span class="expand-label"><span class="en">Expand all</span><span class="zh">全部展开</span></span>
+            <span class="collapse-label"><span class="en">Collapse all</span><span class="zh">全部收起</span></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></svg>
+          </button>
         </div>
       </div>
+      <div id="degrees" role="tabpanel" aria-labelledby="schools-tab">
+        <details class="row">
+          <summary class="row-top" id="duke-school">
+            <span class="badge" aria-hidden="true"><svg><use href="#duke"/></svg></span>
+            <span class="organization"><b><span class="en">Duke University</span><span class="zh">杜克大学</span></b><span class="role"><span class="en">M.S. in Electrical and Computer Engineering</span><span class="zh">电子与计算机工程硕士</span></span></span>
+            <span class="period">2019 – 2022</span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <ul class="highlights">
+              <li>
+                <span class="en"><strong>GPA:</strong> 4.0 / 4.0</span>
+                <span class="zh"><strong>GPA：</strong>4.0 / 4.0</span>
+              </li>
+              <li>
+                <span class="en"><strong>Teaching:</strong> Graduate teaching assistant for ECE 551 (C++ programming and algorithms) and FinTech 512 (software engineering).</span>
+                <span class="zh"><strong>教学经历：</strong>担任 ECE 551《C++ 编程、数据结构与算法》和 FinTech 512《软件工程》研究生助教。</span>
+              </li>
+              <li>
+                <span class="en"><strong>Internships:</strong> Industrial machine learning at Bosch in Shanghai and natural language processing for Bing at Microsoft in Beijing.</span>
+                <span class="zh"><strong>专业实习：</strong>在上海博世从事工业机器学习研究，在北京微软参与必应自然语言处理项目。</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+        <details class="row">
+          <summary class="row-top" id="nju-school">
+            <span class="badge" aria-hidden="true"><svg class="wide"><use href="#nju"/></svg></span>
+            <span class="organization"><b><span class="en">Nanjing University</span><span class="zh">南京大学</span></b><span class="role"><span class="en">B.S. in Physics</span><span class="zh">物理学学士</span></span></span>
+            <span class="period">2015 – 2019</span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <ul class="highlights">
+              <li>
+                <span class="en"><strong>GPA:</strong> 3.5 / 4.0</span>
+                <span class="zh"><strong>GPA：</strong>3.5 / 4.0</span>
+              </li>
+              <li>
+                <span class="en"><strong>Undergraduate research:</strong> Hardware acceleration and neural network evaluation at the College of Engineering and Applied Sciences.</span>
+                <span class="zh"><strong>本科科研：</strong>在现代工程与应用科学学院参与硬件加速架构研究和神经网络模型评估。</span>
+              </li>
+              <li>
+                <span class="en"><strong>Publication:</strong> Conference paper accepted at the 2018 IEEE International Conference on Integrated Circuits: Technologies and Applications.</span>
+                <span class="zh"><strong>学术发表：</strong>论文获 2018 年 IEEE 集成电路技术与应用国际会议录用。</span>
+              </li>
+            </ul>
+            <p class="publication">
+              <strong>IEEE ICTA 2018 · <span class="en">Second author</span><span class="zh">第二作者</span></strong>
+              <cite lang="en">A Novel Hardware Architecture to Accelerate Burrows–Wheeler Transform</cite>
+            </p>
+          </div>
+        </details>
+        <details class="row">
+          <summary class="row-top" id="berkeley-school">
+            <span class="badge" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#003262" fill-rule="evenodd" d="M5 3h15c8 0 12 3 12 8.5 0 4-2.7 6.6-7 7.6 6 1 9 3.8 9 8 0 6.4-5.7 10-13.6 10H5v-2l4.3-1V6L5 5Zm11 2.5V18h3.8c4 0 5.8-2.6 5.8-6.3 0-4.6-2.8-6.2-6.3-6.2Zm0 15v13c1 .8 2.4 1.1 4.2 1.1 4.1 0 6.8-2.7 6.8-7.1 0-4.7-2.5-7-7.7-7Z"/></svg></span>
+            <span class="organization"><b><span class="en">University of California, Berkeley</span><span class="zh">加州大学伯克利分校</span></b><span class="role"><span class="en">Summer Session</span><span class="zh">暑期交流项目</span></span></span>
+            <span class="period"><span class="en">Jul – Aug 2017</span><span class="zh">2017 年 7 月 – 8 月</span></span>
+            <svg class="icon chevron" aria-hidden="true"><use href="#down"/></svg>
+          </summary>
+          <div class="description">
+            <ul class="highlights">
+              <li>
+                <span class="en"><strong>Program:</strong> UC Berkeley Summer Session, July–August 2017.</span>
+                <span class="zh"><strong>项目：</strong>加州大学伯克利分校暑期交流项目（Summer Session），2017 年 7 月至 8 月。</span>
+              </li>
+              <li>
+                <span class="en"><strong>Academic background:</strong> Visiting student during undergraduate studies in physics at Nanjing University.</span>
+                <span class="zh"><strong>学习背景：</strong>南京大学物理学本科在读期间赴伯克利交流学习。</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <ul class="items" id="certifications" role="tabpanel" aria-labelledby="certifications-tab" tabindex="0" hidden>
+        <li class="row"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span class="en">Introduction to HTML5</span><span class="zh">HTML5 入门</span></li>
+        <li class="row"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span class="en">Machine Learning</span><span class="zh">机器学习</span></li>
+        <li class="row"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span class="en">WSET Level 2 Award in Wines</span><span class="zh">WSET 葡萄酒二级认证</span></li>
+        <li class="row"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span class="en">AI For Everyone</span><span class="zh">人人都能学的人工智能</span></li>
+        <li class="row"><svg class="icon" aria-hidden="true"><use href="#award"/></svg><span class="en">Managing Big Data with MySQL</span><span class="zh">使用 MySQL 管理大数据</span></li>
+      </ul>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+        <div class="contact-links">
+          <a class="email" id="email"></a>
+          <noscript><a class="email" href="mailto:wanghanwei19@gmail.com">wanghanwei19@gmail.com</a></noscript>
+          <button id="copy" class="icon-btn" type="button" aria-label="Copy email address">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></svg>
+            <span id="copy-status" role="status"></span>
+          </button>
+          <a class="text-link" id="contact-linkedin" href="https://www.linkedin.com/in/hanwei-wang-02a05013a/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <svg class="airplane" viewBox="0 0 340 145" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+        <path d="M7 90c34 65 149 42 135-19-6-31-53-19-43 9 15 40 79 46 142-9" stroke-dasharray="7 10"/>
+        <g><path fill="var(--accent)" d="M219 51 326 13l-34 84-30-28-19 10-2-21Z"/><path d="m241 58 85-45-64 56-19 10 5-19 44 37"/><path d="m248 60 78-47"/></g>
+      </svg>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span data-i18n="footer.copyright">© 2026 Hanwei Wang (SuperWhw)</span>
-      <div class="footer-right">
-        <span data-i18n="footer.location">Mountain View, California</span>
-        <a href="#top" class="back-to-top" data-i18n="footer.backToTop">Back to top ↑</a>
-      </div>
-    </div>
+  <footer class="footer wrap">
+    <span>© <span id="year"></span> Hanwei Wang</span>
+    <blockquote><span class="en">Stay hungry. Stay foolish.</span><span class="zh">求知若饥，虚心若愚。</span></blockquote>
+    <a id="back-to-top" class="text-link" href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="./js/content.js"></script>
-  <script src="./js/main.js"></script>
 </body>
 </html>
